@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapid Fire - Quiz Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#FF6B35">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Rapid Fire">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div id="app">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <h1>RAPID FIRE</h1>
+                    <span class="nav-subtitle">QUIZ PLATFORM</span>
+                </div>
+                <div class="nav-links">
+                    <button id="homeBtn" class="nav-btn active">Home</button>
+                    <button id="leaderboardBtn" class="nav-btn">Leaderboard</button>
+                    <button id="adminBtn" class="nav-btn">Admin</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Container -->
+        <main id="main-content" class="main-content" role="main">
+            <!-- Home/Registration Page -->
+            <div id="homePage" class="page active">
+                <div class="hero-section">
+                    <div class="hero-content">
+                        <h2 class="hero-title">WELCOME TO RAPID FIRE</h2>
+                        <p class="hero-subtitle">Test your technical knowledge in this inter-college competition</p>
+                        <div class="hero-stats">
+                            <div class="stat-item">
+                                <span class="stat-number" id="totalParticipants">0</span>
+                                <span class="stat-label">Participants</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number" id="activeQuizzes">0</span>
+                                <span class="stat-label">Active Quizzes</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="registration-section">
+                    <div class="registration-card">
+                        <h3>REGISTER FOR QUIZ</h3>
+                        <form id="registrationForm" class="registration-form">
+                            <div class="form-group">
+                                <label for="participantName">Full Name *</label>
+                                <input type="text" id="participantName" name="name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="collegeName">College Name *</label>
+                                <input type="text" id="collegeName" name="college" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="contactInfo">Email or Phone *</label>
+                                <input type="text" id="contactInfo" name="contact" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="teamRegistration" name="isTeam">
+                                    <span class="checkmark"></span>
+                                    Register as Team
+                                </label>
+                            </div>
+
+                            <div id="teamMembers" class="team-members" style="display: none;">
+                                <h4>Team Members</h4>
+                                <div class="team-member">
+                                    <input type="text" placeholder="Member 2 Name" name="member2">
+                                    <input type="text" placeholder="Member 2 Contact" name="member2Contact">
+                                </div>
+                                <div class="team-member">
+                                    <input type="text" placeholder="Member 3 Name" name="member3">
+                                    <input type="text" placeholder="Member 3 Contact" name="member3Contact">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">START QUIZ</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Page -->
+            <div id="quizPage" class="page">
+                <div class="quiz-header">
+                    <div class="quiz-info">
+                        <h2 id="quizTitle">QUIZ IN PROGRESS</h2>
+                        <div class="quiz-meta">
+                            <span id="questionCounter">Question 1 of 10</span>
+                            <span id="participantInfo">Participant: John Doe</span>
+                        </div>
+                    </div>
+                    <div class="quiz-timer">
+                        <div class="timer-bar">
+                            <div id="timerProgress" class="timer-progress"></div>
+                        </div>
+                        <span id="timerText" class="timer-text">30s</span>
+                    </div>
+                </div>
+
+                <div class="quiz-content">
+                    <div class="question-card">
+                        <h3 id="questionText">What is the capital of France?</h3>
+                        <div id="questionOptions" class="question-options">
+                            <!-- Options will be dynamically generated -->
+                        </div>
+                        <div id="fillInBlank" class="fill-in-blank" style="display: none;">
+                            <input type="text" id="fillAnswer" placeholder="Your answer...">
+                        </div>
+                    </div>
+
+                    <div class="quiz-navigation">
+                        <button id="prevQuestion" class="btn btn-secondary" disabled>Previous</button>
+                        <button id="nextQuestion" class="btn btn-primary">Next Question</button>
+                        <button id="submitQuiz" class="btn btn-danger" style="display: none;">Submit Quiz</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leaderboard Page -->
+            <div id="leaderboardPage" class="page">
+                <div class="leaderboard-header">
+                    <h2>LEADERBOARD</h2>
+                    <div class="leaderboard-filters">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="individual">Individual</button>
+                        <button class="filter-btn" data-filter="team">Teams</button>
+                    </div>
+                </div>
+                <div class="leaderboard-content">
+                    <div id="leaderboardList" class="leaderboard-list">
+                        <!-- Leaderboard entries will be dynamically generated -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Page -->
+            <div id="adminPage" class="page">
+                <div class="admin-header">
+                    <h2>ADMIN PANEL</h2>
+                    <div class="admin-tabs">
+                        <button class="tab-btn active" data-tab="dashboard">Dashboard</button>
+                        <button class="tab-btn" data-tab="createQuiz">Create Quiz</button>
+                        <button class="tab-btn" data-tab="manageQuizzes">Manage Quizzes</button>
+                        <button class="tab-btn" data-tab="analytics">Analytics</button>
+                    </div>
+                </div>
+
+                <div class="admin-content">
+                    <!-- Dashboard Tab -->
+                    <div id="dashboardTab" class="tab-content active">
+                        <div class="admin-stats">
+                            <div class="stat-card">
+                                <h3>Total Participants</h3>
+                                <span class="stat-value" id="adminTotalParticipants">0</span>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Active Quizzes</h3>
+                                <span class="stat-value" id="adminActiveQuizzes">0</span>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Completed Quizzes</h3>
+                                <span class="stat-value" id="adminCompletedQuizzes">0</span>
+                            </div>
+                        </div>
+                        <div class="recent-activity">
+                            <h3>Recent Activity</h3>
+                            <div id="recentActivity" class="activity-list">
+                                <!-- Activity items will be dynamically generated -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Create Quiz Tab -->
+                    <div id="createQuizTab" class="tab-content">
+                        <div class="quiz-builder">
+                            <h3>Create New Quiz</h3>
+                            <form id="quizForm" class="quiz-form">
+                                <div class="form-group">
+                                    <label for="quizName">Quiz Name *</label>
+                                    <input type="text" id="quizName" name="quizName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="quizDescription">Description</label>
+                                    <textarea id="quizDescription" name="description"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="timePerQuestion">Time per Question (seconds) *</label>
+                                    <input type="number" id="timePerQuestion" name="timePerQuestion" value="30" min="10" max="300" required>
+                                </div>
+                                
+                                <div class="questions-section">
+                                    <h4>Questions</h4>
+                                    <div id="questionsList" class="questions-list">
+                                        <!-- Questions will be dynamically added -->
+                                    </div>
+                                    <button type="button" id="addQuestion" class="btn btn-secondary">Add Question</button>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary">Create Quiz</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Manage Quizzes Tab -->
+                    <div id="manageQuizzesTab" class="tab-content">
+                        <h3>Manage Quizzes</h3>
+                        <div id="quizzesList" class="quizzes-list">
+                            <!-- Quizzes will be dynamically generated -->
+                        </div>
+                    </div>
+
+                    <!-- Analytics Tab -->
+                    <div id="analyticsTab" class="tab-content">
+                        <h3>Analytics</h3>
+                        <div class="analytics-content">
+                            <div class="chart-container">
+                                <canvas id="scoreChart" width="400" height="200"></canvas>
+                            </div>
+                            <div class="analytics-stats">
+                                <div class="analytics-item">
+                                    <span class="analytics-label">Average Score</span>
+                                    <span class="analytics-value" id="avgScore">0</span>
+                                </div>
+                                <div class="analytics-item">
+                                    <span class="analytics-label">Completion Rate</span>
+                                    <span class="analytics-value" id="completionRate">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="loading-overlay">
+            <div class="loading-spinner"></div>
+            <p>Loading...</p>
+        </div>
+
+        <!-- Modal for notifications -->
+        <div id="modal" class="modal">
+            <div class="modal-content">
+                <span class="modal-close">&times;</span>
+                <h3 id="modalTitle">Notification</h3>
+                <p id="modalMessage">This is a notification message.</p>
+                <div class="modal-actions">
+                    <button id="modalConfirm" class="btn btn-primary">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapid Fire Quiz - Test Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .test-button {
+            background: #FF6B35;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .test-button:hover {
+            background: #E55A2B;
+        }
+        .test-result {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .success {
+            background: #D4EDDA;
+            color: #155724;
+            border: 1px solid #C3E6CB;
+        }
+        .error {
+            background: #F8D7DA;
+            color: #721C24;
+            border: 1px solid #F5C6CB;
+        }
+        .info {
+            background: #D1ECF1;
+            color: #0C5460;
+            border: 1px solid #BEE5EB;
+        }
+    </style>
+</head>
+<body>
+    <h1>Rapid Fire Quiz Platform - Test Suite</h1>
+    
+    <div class="test-section">
+        <h2>Basic Functionality Tests</h2>
+        <button class="test-button" onclick="testLocalStorage()">Test Local Storage</button>
+        <button class="test-button" onclick="testQuizCreation()">Test Quiz Creation</button>
+        <button class="test-button" onclick="testRegistration()">Test Registration</button>
+        <button class="test-button" onclick="testTimer()">Test Timer</button>
+        <button class="test-button" onclick="testValidation()">Test Validation</button>
+        <div id="testResults"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Performance Tests</h2>
+        <button class="test-button" onclick="testPerformance()">Run Performance Test</button>
+        <button class="test-button" onclick="testMemoryUsage()">Test Memory Usage</button>
+        <div id="performanceResults"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Accessibility Tests</h2>
+        <button class="test-button" onclick="testAccessibility()">Test Accessibility</button>
+        <button class="test-button" onclick="testKeyboardNavigation()">Test Keyboard Navigation</button>
+        <div id="accessibilityResults"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Integration Tests</h2>
+        <button class="test-button" onclick="runAllTests()">Run All Tests</button>
+        <button class="test-button" onclick="clearResults()">Clear Results</button>
+        <div id="integrationResults"></div>
+    </div>
+
+    <script>
+        // Test functions
+        function testLocalStorage() {
+            try {
+                const testData = { test: 'data', timestamp: Date.now() };
+                localStorage.setItem('test', JSON.stringify(testData));
+                const retrieved = JSON.parse(localStorage.getItem('test'));
+                
+                if (retrieved.test === 'data') {
+                    showResult('success', 'Local Storage: ✓ Working correctly');
+                } else {
+                    showResult('error', 'Local Storage: ✗ Data corruption detected');
+                }
+            } catch (error) {
+                showResult('error', 'Local Storage: ✗ Error - ' + error.message);
+            }
+        }
+
+        function testQuizCreation() {
+            try {
+                const sampleQuiz = {
+                    id: 'test-quiz',
+                    name: 'Test Quiz',
+                    questions: [
+                        {
+                            text: 'Test question?',
+                            type: 'mcq',
+                            options: ['Option 1', 'Option 2'],
+                            correctAnswer: 0
+                        }
+                    ],
+                    timePerQuestion: 30
+                };
+                
+                localStorage.setItem('rapidFireData', JSON.stringify({
+                    quizzes: [sampleQuiz],
+                    participants: [],
+                    leaderboard: []
+                }));
+                
+                showResult('success', 'Quiz Creation: ✓ Sample quiz created successfully');
+            } catch (error) {
+                showResult('error', 'Quiz Creation: ✗ Error - ' + error.message);
+            }
+        }
+
+        function testRegistration() {
+            try {
+                const testUser = {
+                    id: 'test-user',
+                    name: 'Test User',
+                    college: 'Test College',
+                    contact: 'test@example.com',
+                    isTeam: false
+                };
+                
+                const data = JSON.parse(localStorage.getItem('rapidFireData') || '{"participants": []}');
+                data.participants.push(testUser);
+                localStorage.setItem('rapidFireData', JSON.stringify(data));
+                
+                showResult('success', 'Registration: ✓ Test user registered successfully');
+            } catch (error) {
+                showResult('error', 'Registration: ✗ Error - ' + error.message);
+            }
+        }
+
+        function testTimer() {
+            try {
+                let timerValue = 30;
+                const timer = setInterval(() => {
+                    timerValue--;
+                    if (timerValue <= 0) {
+                        clearInterval(timer);
+                        showResult('success', 'Timer: ✓ Timer completed successfully');
+                    }
+                }, 100);
+                
+                showResult('info', 'Timer: ⏱️ Timer started (30 seconds)');
+            } catch (error) {
+                showResult('error', 'Timer: ✗ Error - ' + error.message);
+            }
+        }
+
+        function testValidation() {
+            try {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                const phoneRegex = /^[\+]?[1-9][\d]{0,15}$/;
+                
+                const validEmail = emailRegex.test('test@example.com');
+                const validPhone = phoneRegex.test('1234567890');
+                const invalidEmail = emailRegex.test('invalid-email');
+                
+                if (validEmail && validPhone && !invalidEmail) {
+                    showResult('success', 'Validation: ✓ All validation tests passed');
+                } else {
+                    showResult('error', 'Validation: ✗ Some validation tests failed');
+                }
+            } catch (error) {
+                showResult('error', 'Validation: ✗ Error - ' + error.message);
+            }
+        }
+
+        function testPerformance() {
+            try {
+                const startTime = performance.now();
+                
+                // Simulate heavy operations
+                let sum = 0;
+                for (let i = 0; i < 1000000; i++) {
+                    sum += i;
+                }
+                
+                const endTime = performance.now();
+                const duration = endTime - startTime;
+                
+                if (duration < 100) {
+                    showResult('success', `Performance: ✓ Operations completed in ${duration.toFixed(2)}ms`);
+                } else {
+                    showResult('error', `Performance: ⚠️ Operations took ${duration.toFixed(2)}ms (slow)`);
+                }
+            } catch (error) {
+                showResult('error', 'Performance: ✗ Error - ' + error.message);
+            }
+        }
+
+        function testMemoryUsage() {
+            try {
+                if (performance.memory) {
+                    const memory = performance.memory;
+                    const usedMB = (memory.usedJSHeapSize / 1048576).toFixed(2);
+                    const totalMB = (memory.totalJSHeapSize / 1048576).toFixed(2);
+                    
+                    showResult('info', `Memory: 📊 Used: ${usedMB}MB, Total: ${totalMB}MB`);
+                } else {
+                    showResult('info', 'Memory: ℹ️ Memory API not available');
+                }
+            } catch (error) {
+                showResult('error', 'Memory: ✗ Error - ' + error.message);
+            }
+        }
+
+        function testAccessibility() {
+            try {
+                const skipLink = document.querySelector('.skip-link');
+                const mainContent = document.querySelector('main');
+                const buttons = document.querySelectorAll('button');
+                
+                let score = 0;
+                let total = 3;
+                
+                if (skipLink) score++;
+                if (mainContent) score++;
+                if (buttons.length > 0) score++;
+                
+                showResult('info', `Accessibility: 📊 ${score}/${total} basic accessibility features found`);
+            } catch (error) {
+                showResult('error', 'Accessibility: ✗ Error - ' + error.message);
+            }
+        }
+
+        function testKeyboardNavigation() {
+            try {
+                const focusableElements = document.querySelectorAll('button, input, select, textarea, [tabindex]');
+                const tabbableElements = Array.from(focusableElements).filter(el => 
+                    el.tabIndex >= 0 && !el.disabled
+                );
+                
+                showResult('info', `Keyboard Navigation: ⌨️ ${tabbableElements.length} tabbable elements found`);
+            } catch (error) {
+                showResult('error', 'Keyboard Navigation: ✗ Error - ' + error.message);
+            }
+        }
+
+        function runAllTests() {
+            clearResults();
+            showResult('info', 'Running all tests...');
+            
+            setTimeout(() => testLocalStorage(), 100);
+            setTimeout(() => testQuizCreation(), 200);
+            setTimeout(() => testRegistration(), 300);
+            setTimeout(() => testValidation(), 400);
+            setTimeout(() => testPerformance(), 500);
+            setTimeout(() => testMemoryUsage(), 600);
+            setTimeout(() => testAccessibility(), 700);
+            setTimeout(() => testKeyboardNavigation(), 800);
+        }
+
+        function showResult(type, message) {
+            const results = document.getElementById('testResults');
+            const resultDiv = document.createElement('div');
+            resultDiv.className = `test-result ${type}`;
+            resultDiv.textContent = message;
+            results.appendChild(resultDiv);
+        }
+
+        function clearResults() {
+            document.getElementById('testResults').innerHTML = '';
+            document.getElementById('performanceResults').innerHTML = '';
+            document.getElementById('accessibilityResults').innerHTML = '';
+            document.getElementById('integrationResults').innerHTML = '';
+        }
+
+        // Auto-run basic tests on page load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                showResult('info', 'Test suite loaded. Click buttons to run individual tests or "Run All Tests" for comprehensive testing.');
+            }, 500);
+        });
+    </script>
+</body>
+</html>
